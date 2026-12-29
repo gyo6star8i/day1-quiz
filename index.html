@@ -67,10 +67,11 @@ const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(d
 let me={},n=0,A=[],ms=0,practice=false,shown=0,res=null; // me: {id,name}
 const sec=v=>v<60?v.toFixed(1)+'초':Math.floor(v/60)+'분 '+Math.round(v%60)+'초';
 const save=()=>{try{localStorage.setItem('day1',JSON.stringify({me,n,A,ms,practice,res}))}catch{}};
-async function call(body){ // 붐빌 때를 대비해 세 번까지 시도
+async function call(body){ // 붐빌 때를 대비해 다섯 번까지 시도
   for(let i=0;;i++)try{
-    const r=await fetch(API,{method:'POST',body:JSON.stringify(body)});return await r.json();
-  }catch(e){if(i>1)throw e;await new Promise(f=>setTimeout(f,1000+Math.random()*2000))}
+    const r=await(await fetch(API,{method:'POST',body:JSON.stringify(body)})).json();
+    if(r.error)throw Error(r.error);return r;
+  }catch(e){if(i>3)throw e;await new Promise(f=>setTimeout(f,(1+i)*1000+Math.random()*3000))}
 }
 const list=(box,top)=>box.replaceChildren(...top.map((t,i)=>el('li',{className:i?'':'first'},el('b',{textContent:i+1+'등'}),el('span',{textContent:t.name}),el('em',{textContent:`${t.score}점 · ${sec(t.sec)}`}))));
 const ops=x=>x.c||['O','X'];
@@ -86,7 +87,7 @@ function draw(focus){
     const wrong=Q.map((x,i)=>[x,i]).filter(([x,i])=>A[i]!==x.a);
     $('msg').textContent=wrong.length?'아래 문항은 강의자료에서 다시 확인해 보세요.':'모두 맞히셨습니다. 2일차도 이대로 가시면 됩니다.';
     $('rev').replaceChildren(...wrong.map(([x,i])=>el('li',{},el('strong',{textContent:`${i+1}. ${x.q}`}),el('p',{textContent:`정답: ${ops(x)[x.a]} · ${x.p}`}))));
-    $('rank').textContent=practice||!res?'':`지금까지 ${res.total}명 중 ${res.rank}등`;
+    $('rank').textContent=practice||!res?'':`지금까지 ${res.total}명 중 ${res.rank}등`+(res.name&&res.name!==me.name?` · 같은 이름이 있어 “${res.name}”로 기록`:'');
     list($('top'),practice||!res?[]:res.top);
     if(focus)$('et').focus();return}
   const x=Q[n],v=A[n],ans=v!=null;if(!ans)shown=performance.now();
@@ -105,22 +106,14 @@ async function finish(){
   if(practice)return;
   $('ferr').textContent='';$('send').hidden=true;$('rank').textContent='등수를 확인하는 중입니다';
   try{
-    const r=API?await call({do:'finish',id:me.id,a:A,ms}):{rank:1,total:1,top:[{name:me.name,score:right(),sec:ms/1000}]};
-    if(r.error)throw Error(r.error);
+    const r=API?await call({do:'finish',id:me.id,name:me.name,a:A,ms}):{rank:1,total:1,top:[{name:me.name,score:right(),sec:ms/1000}]};
     res=r;save();draw();
   }catch{$('rank').textContent='';$('ferr').textContent='점수를 보내지 못했습니다. 인터넷 연결을 확인하고 다시 보내 주세요.';$('send').hidden=false}
 }
-$('hi').onsubmit=async e=>{
+$('hi').onsubmit=e=>{
   e.preventDefault();const name=$('name').value.trim().replace(/\s+/g,' ');
   if(!name){$('herr').textContent='이름을 입력하세요.';$('name').focus();return}
-  $('herr').textContent='';$('go').disabled=true;$('go').textContent='준비 중입니다';
-  try{
-    const r=API?await call({do:'start',name}):{id:'demo'};
-    if(r.error==='same')$('herr').textContent='이미 있는 이름입니다. 학과를 붙여 주세요. 예: 간호 김하늘';
-    else if(r.error)throw Error(r.error);
-    else{me={id:r.id,name};n=0;A=[];ms=0;res=null;practice=false;save();draw(true);scrollTo(0,0)}
-  }catch{$('herr').textContent='연결하지 못했습니다. 잠시 뒤 다시 눌러 주세요.'}
-  $('go').disabled=false;$('go').textContent='시작하기';
+  me={id:API?Date.now().toString(36)+Math.random().toString(36).slice(2):'demo',name};n=0;A=[];ms=0;res=null;practice=false;save();draw(true);scrollTo(0,0);
 };
 $('next').onclick=()=>{n++;save();draw(true);scrollTo(0,0);if(n===Q.length)finish()};
 $('send').onclick=finish;
@@ -128,8 +121,8 @@ $('again').onclick=()=>{practice=true;n=0;A=[];ms=0;$('ferr').textContent='';$('
 let busy=false;
 async function board(){ // 발표 화면: 8초마다 새로 읽는다
   if(location.hash!=='#rank'||busy)return;busy=true;
-  try{const r=API?await call({do:'top'}):{total:0,playing:0,top:[]};list($('ht'),r.top);
-    $('hc').textContent=r.total?`${r.total}명 완료`+(r.playing?`, ${r.playing}명 푸는 중`:''):'아직 다 푼 분이 없습니다'}
+  try{const r=API?await call({do:'top'}):{total:0,top:[]};list($('ht'),r.top);
+    $('hc').textContent=r.total?`${r.total}명 완료`:'아직 다 푼 분이 없습니다'}
   catch{$('hc').textContent='연결이 끊겼습니다. 곧 다시 시도합니다.'}
   busy=false;
 }
