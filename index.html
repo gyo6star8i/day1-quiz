@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>1일차 되짚기 퀴즈</title>
+<meta name="claude:search" content="교수 대상 AI 에이전트 수업 설계 연수의 1일차 내용을 되짚는 한국어 퀴즈. OX 4문항과 선다형 4문항을 이름을 넣고 한 문제씩 풀며 정답과 해설을 본다. 마지막에 점수와 등수가 나오고, 발표용 순위 화면이 따로 있다. 밝은 회색 바탕의 간결한 화면.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--sub:#6e6e73;--line:#d2d2d7;--blue:#0071e3;--link:#0066cc;--ok:#187a3c;--okbg:#e6f5eb;--no:#c9252d;--nobg:#fdecec}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--sub:#a1a1a6;--line:#48484a;--link:#4da3ff;--ok:#5fd38a;--okbg:#0f3320;--no:#ff8a85;--nobg:#401818}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--sub:#a1a1a6;--line:#48484a;--link:#4da3ff;--ok:#5fd38a;--okbg:#0f3320;--no:#ff8a85;--nobg:#401818}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 -apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:680px;margin:auto;padding:36px 16px 64px}
+header{text-align:center;margin-bottom:26px}header p{margin:0;color:var(--sub)}header .app{color:var(--link);font-weight:600}
+h1{font-size:clamp(32px,8vw,46px);line-height:1.12;letter-spacing:-.03em;margin:6px 0 12px}
+#bar{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:16px}
+#bar i{height:8px;border-radius:4px;background:var(--line)}#bar .now{background:var(--blue)}#bar .ok{background:var(--ok)}#bar .no{background:var(--no)}
+.card{background:var(--card);border-radius:20px;padding:24px;margin-bottom:16px;box-shadow:0 2px 14px #0000000d}
+.meta{color:var(--sub);font-size:15px;margin:0 0 6px}
+h2{font-size:22px;line-height:1.4;letter-spacing:-.01em;margin:0 0 18px;outline:0}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:14px;min-height:52px;transition:background .2s,border-color .2s}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opts{display:grid;gap:10px}.opts.ox{grid-template-columns:1fr 1fr}
+.opts button{background:var(--card);border:1.5px solid var(--line);padding:12px 16px;text-align:left;display:flex;gap:12px;align-items:center}
+.opts button:not(:disabled):hover{border-color:var(--blue)}
+.opts button:disabled{cursor:default}
+.opts span{flex:1}.opts b{flex:none;font-size:15px}
+.ox button{min-height:120px;flex-direction:column;justify-content:center;gap:0}.ox span{flex:none;font-size:52px;font-weight:700;line-height:1.1}
+.opts .ok{background:var(--okbg);border-color:var(--ok)}.opts .ok b{color:var(--ok)}
+.opts .no{background:var(--nobg);border-color:var(--no)}.opts .no b{color:var(--no)}
+#exp{margin-top:20px}#exp p{margin:0 0 8px}#exp .v{font-weight:700;font-size:20px}
+.go{width:100%;border:0;background:var(--blue);color:#fff;font-weight:600;margin-top:12px;padding:12px}
+#score{font-size:72px;font-weight:700;line-height:1;letter-spacing:-.03em;margin:8px 0}#score small{font-size:28px;color:var(--sub);font-weight:600}
+#hi label{font-weight:600;font-size:20px;display:block}#name{display:block;width:100%;margin-top:10px;font:inherit;font-size:20px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+#name:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.err{color:var(--no);font-weight:600;margin:12px 0 0}.err:empty{display:none}.demo{text-align:center;color:var(--sub);font-size:15px;margin:0 0 14px}
+#rank{font-size:26px;font-weight:700;margin:14px 0 4px}#rank:empty{display:none}.top{list-style:none;margin:16px 0;padding:0;text-align:left}.top li{display:flex;gap:14px;align-items:baseline;padding:12px 16px;border-radius:14px;margin-bottom:8px;background:var(--bg)}
+.top b{flex:none;width:2.4em}.top span{flex:1;font-weight:600}.top em{flex:none;font-style:normal;color:var(--sub);font-size:16px}.top .first{background:var(--blue);color:#fff}.top .first em{color:#fff}
+.plain{width:100%;border:0;background:none;color:var(--link);margin-top:8px}
+#host{text-align:center}#host .top{font-size:clamp(20px,4vw,30px)}#host .top li{padding:20px 24px}#host .top .first{font-size:1.4em}#host .top em{font-size:.7em}
+button:disabled{opacity:.6}.opts button:disabled{opacity:1}
+#end{text-align:center}#rev{text-align:left;margin:20px 0 4px;padding:0;list-style:none}#rev li{border-top:1px solid var(--line);padding:14px 0}#rev p{margin:4px 0 0;color:var(--sub);font-size:16px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<header><p class="app">AI 에이전트 참여형 수업 설계 연수</p><h1>1일차,<br>얼마나 남았을까요?</h1><p>OX 4문항, 선다형 4문항. 다 풀면 등수가 나옵니다.</p></header>
+<p class="demo" id="demo" hidden>미리보기입니다. 아직 순위가 저장되지 않습니다.</p>
+<form class="card" id="hi" novalidate hidden><label for="name">이름을 입력하세요<input id="name" type="text" maxlength="20" autocomplete="name"></label>
+<p class="meta" style="margin:12px 0 0">점수가 같으면 답을 고르는 데 걸린 시간이 짧은 분이 앞섭니다. 해설 읽는 시간은 빼고 잽니다. 처음 푼 기록만 순위에 들어가고, 상위 3명의 이름은 모두에게 보입니다.</p>
+<p class="err" id="herr" role="alert"></p><button class="go" id="go">시작하기</button></form>
+<section class="card" id="host" hidden><h2>지금 순위</h2><p class="meta" id="hc" role="status"></p><ol class="top" id="ht"></ol></section>
+<div id="bar" aria-hidden="true" hidden></div>
+<section class="card" id="quiz" hidden><p class="meta" id="meta"></p><h2 id="q" tabindex="-1"></h2><div class="opts" id="opts"></div>
+<div id="exp" role="status"></div><button class="go" id="next" type="button" hidden></button></section>
+<section class="card" id="end" hidden><h2 id="et" tabindex="-1"></h2><p id="score"></p><p id="rank" role="status"></p><p class="err" id="ferr" role="alert"></p><button class="go" id="send" type="button" hidden>다시 보내기</button><ol class="top" id="top"></ol><p id="msg"></p><ul id="rev"></ul><button class="go" id="again" type="button">연습으로 다시 풀기</button></section>
+</main><script>
+const API = 'https://script.google.com/macros/s/AKfycbzvvh2YpT6iVsSw9CTQS1UbgoA0WNk24ugkhfXSElFMYgP6TkdIvnqkyo2U4vRc-LP0pQ/exec'; // 순위 저장 주소
+// a: 정답 번호(0부터). OX는 0이 O, 1이 X
+const Q=[
+{s:'1차시 · 참여형 수업',q:'참여형 수업은 교수의 설명을 없애고 학생 활동으로만 채우는 수업이다.',a:1,e:'설명을 빼는 것이 아니라 설명 사이에 활동을 넣는 수업입니다. 작은 활동 하나로도 시작할 수 있습니다.',p:'오전 자료 13쪽'},
+{s:'1차시 · AI 에이전트',q:'챗봇과 구별되는 AI 에이전트의 특징은 무엇일까요?',c:['질문 하나에 답 하나를 내놓고 멈춘다','목표를 주면 순서를 정해 여러 일을 이어서 처리한다','결과를 사람이 복사해 다른 곳으로 옮겨야 한다','다음 단계로 갈 때마다 사람이 다시 지시해야 한다'],a:1,e:'에이전트는 목표를 받으면 검색, 작성, 예약을 이어서 처리합니다. 나머지 셋은 챗봇의 특징입니다. 지시와 결과 확인은 여전히 사람의 몫입니다.',p:'오전 자료 14쪽'},
+{s:'2차시 · 개인 에이전트',q:'개인 에이전트에 개인 캘린더는 연결해도 되지만, 학교 메일과 포털은 연결하지 않는다.',a:0,e:'개인 에이전트는 개인 생활에만 씁니다. 학교 업무는 학교가 허용한 도구로 처리합니다. 학생 연락처와 성적도 연결하지 않습니다.',p:'오전 자료 30쪽'},
+{s:'3차시 · 학습목표',q:'다음 중 이번 연수의 기준에 가장 잘 맞는 학습목표는 무엇일까요?',c:['t검정의 개념을 이해한다','표준편차가 무엇인지 안다','통계의 중요성을 깊이 인식한다','t검정 결과표를 보고 유의성을 판단할 수 있다'],a:3,e:'눈으로 확인할 수 있는 행동으로 써야 합니다. 그래야 수업이 끝날 때 문제 하나로 도달했는지 확인할 수 있습니다.',p:'오전 자료 63, 66쪽'},
+{s:'4차시 · ADDIE',q:'ADDIE에서 평가 결과는 다음 학기의 분석과 설계에 다시 반영된다.',a:0,e:'ADDIE는 한 번 지나가고 끝나는 절차가 아니라 평가로 다시 고치는 순환입니다. 한 차시 수업에도 쓸 수 있습니다.',p:'오후 자료 10, 12쪽'},
+{s:'4차시 · 메릴의 으뜸원리',q:'교수가 풀이 시범을 보인 뒤, 학생이 비슷한 연습 문제를 직접 풀었습니다. 학생이 문제를 푼 장면은 어느 원리일까요?',c:['활성화','시연','적용','통합'],a:2,e:'교수가 먼저 보여 주는 것은 시연, 학생이 직접 해 보는 것은 적용입니다. 활성화는 이미 아는 것을 떠올리는 것, 통합은 내 일과 삶에 옮기는 것입니다.',p:'오후 자료 20쪽'},
+{s:'5차시 · 원고 요청문',q:'“한 장에 메시지 하나, 20장 이내, 참여 지점 2곳”은 네 칸 요청문의 어느 칸에 들어갈까요?',c:['대상','입력','출력','규칙'],a:3,e:'지켜야 할 조건은 규칙입니다. 대상은 누가 듣는지, 입력은 무엇을 주는지, 출력은 무엇을 받는지를 씁니다.',p:'오후 자료 37쪽'},
+{s:'6차시 · 멀티미디어 원리',q:'말할 내용을 슬라이드에 그대로 적고 읽어 주면 학습에 도움이 된다.',a:1,e:'같은 내용을 글과 말로 동시에 주면 오히려 학습을 방해합니다. 화면에는 핵심어와 그림만 두고, 설명은 말로 하거나 발표자 노트에 적습니다.',p:'오후 자료 51, 52쪽'}];
+{
+const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+let me={},n=0,A=[],ms=0,practice=false,shown=0,res=null; // me: {id,name}
+const sec=v=>v<60?v.toFixed(1)+'초':Math.floor(v/60)+'분 '+Math.round(v%60)+'초';
+const save=()=>{try{localStorage.setItem('day1',JSON.stringify({me,n,A,ms,practice,res}))}catch{}};
+async function call(body){ // 붐빌 때를 대비해 세 번까지 시도
+  for(let i=0;;i++)try{
+    const r=await fetch(API,{method:'POST',body:JSON.stringify(body)});return await r.json();
+  }catch(e){if(i>1)throw e;await new Promise(f=>setTimeout(f,1000+Math.random()*2000))}
+}
+const list=(box,top)=>box.replaceChildren(...top.map((t,i)=>el('li',{className:i?'':'first'},el('b',{textContent:i+1+'등'}),el('span',{textContent:t.name}),el('em',{textContent:`${t.score}점 · ${sec(t.sec)}`}))));
+const ops=x=>x.c||['O','X'];
+const right=()=>A.filter((v,i)=>v===Q[i].a).length;
+function draw(focus){
+  const host=location.hash==='#rank',on=!host&&!!me.name,done=n>=Q.length;
+  $('demo').hidden=!!API;$('host').hidden=!host;$('hi').hidden=host||on;$('bar').hidden=!on;
+  $('quiz').hidden=!on||done;$('end').hidden=!on||!done;
+  if(!on)return;
+  $('bar').replaceChildren(...Q.map((x,i)=>el('i',{className:A[i]!=null?(A[i]===x.a?'ok':'no'):i===n?'now':''})));
+  if(done){
+    $('et').textContent=practice?'연습을 마쳤습니다':me.name+' 님, 다 푸셨습니다';$('score').replaceChildren(String(right()),el('small',{textContent:' / '+Q.length}));
+    const wrong=Q.map((x,i)=>[x,i]).filter(([x,i])=>A[i]!==x.a);
+    $('msg').textContent=wrong.length?'아래 문항은 강의자료에서 다시 확인해 보세요.':'모두 맞히셨습니다. 2일차도 이대로 가시면 됩니다.';
+    $('rev').replaceChildren(...wrong.map(([x,i])=>el('li',{},el('strong',{textContent:`${i+1}. ${x.q}`}),el('p',{textContent:`정답: ${ops(x)[x.a]} · ${x.p}`}))));
+    $('rank').textContent=practice||!res?'':`지금까지 ${res.total}명 중 ${res.rank}등`;
+    list($('top'),practice||!res?[]:res.top);
+    if(focus)$('et').focus();return}
+  const x=Q[n],v=A[n],ans=v!=null;if(!ans)shown=performance.now();
+  $('meta').textContent=`${n+1} / ${Q.length} · ${x.s}`;$('q').textContent=x.q;
+  $('opts').className='opts'+(x.c?'':' ox');
+  $('opts').replaceChildren(...ops(x).map((t,i)=>{
+    const b=el('button',{type:'button',disabled:ans},el('span',{textContent:t}));
+    if(ans&&i===x.a){b.className='ok';b.append(el('b',{textContent:'정답'}))}
+    else if(ans&&i===v){b.className='no';b.append(el('b',{textContent:'내 답'}))}
+    b.onclick=()=>{ms+=performance.now()-shown;A[n]=i;save();draw();$('next').focus({preventScroll:true});$('next').scrollIntoView({block:'nearest'})};return b}));
+  $('exp').replaceChildren(...ans?[el('p',{className:'v',textContent:v===x.a?'맞았습니다':'아쉽습니다. 정답은 '+(x.c?`“${x.c[x.a]}”`:ops(x)[x.a])+'입니다'}),el('p',{textContent:x.e}),el('p',{className:'meta',textContent:x.p})]:[]);
+  $('next').hidden=!ans;$('next').textContent=n===Q.length-1?'결과 보기':'다음 문제';
+  if(focus)$('q').focus();
+}
+async function finish(){
+  if(practice)return;
+  $('ferr').textContent='';$('send').hidden=true;$('rank').textContent='등수를 확인하는 중입니다';
+  try{
+    const r=API?await call({do:'finish',id:me.id,a:A,ms}):{rank:1,total:1,top:[{name:me.name,score:right(),sec:ms/1000}]};
+    if(r.error)throw Error(r.error);
+    res=r;save();draw();
+  }catch{$('rank').textContent='';$('ferr').textContent='점수를 보내지 못했습니다. 인터넷 연결을 확인하고 다시 보내 주세요.';$('send').hidden=false}
+}
+$('hi').onsubmit=async e=>{
+  e.preventDefault();const name=$('name').value.trim().replace(/\s+/g,' ');
+  if(!name){$('herr').textContent='이름을 입력하세요.';$('name').focus();return}
+  $('herr').textContent='';$('go').disabled=true;$('go').textContent='준비 중입니다';
+  try{
+    const r=API?await call({do:'start',name}):{id:'demo'};
+    if(r.error==='same')$('herr').textContent='이미 있는 이름입니다. 학과를 붙여 주세요. 예: 간호 김하늘';
+    else if(r.error)throw Error(r.error);
+    else{me={id:r.id,name};n=0;A=[];ms=0;res=null;practice=false;save();draw(true);scrollTo(0,0)}
+  }catch{$('herr').textContent='연결하지 못했습니다. 잠시 뒤 다시 눌러 주세요.'}
+  $('go').disabled=false;$('go').textContent='시작하기';
+};
+$('next').onclick=()=>{n++;save();draw(true);scrollTo(0,0);if(n===Q.length)finish()};
+$('send').onclick=finish;
+$('again').onclick=()=>{practice=true;n=0;A=[];ms=0;$('ferr').textContent='';$('send').hidden=true;save();draw(true);scrollTo(0,0)};
+let busy=false;
+async function board(){ // 발표 화면: 8초마다 새로 읽는다
+  if(location.hash!=='#rank'||busy)return;busy=true;
+  try{const r=API?await call({do:'top'}):{total:0,playing:0,top:[]};list($('ht'),r.top);
+    $('hc').textContent=r.total?`${r.total}명 완료`+(r.playing?`, ${r.playing}명 푸는 중`:''):'아직 다 푼 분이 없습니다'}
+  catch{$('hc').textContent='연결이 끊겼습니다. 곧 다시 시도합니다.'}
+  busy=false;
+}
+setInterval(board,8000);addEventListener('hashchange',()=>{draw();board()});
+const h=window.claude?.hot;
+const start=d=>{
+  if(!d?.me)try{d=JSON.parse(localStorage.getItem('day1'))}catch{}
+  if(d?.me?.name&&!(API&&d.me.id==='demo')){me=d.me;n=d.n|0;A=d.A||[];ms=+d.ms||0;practice=!!d.practice;res=d.res||null}
+  draw();board();if(me.name&&n>=Q.length&&!practice&&!res)finish();
+};
+h?.snapshot?.(()=>({me,n,A,ms,practice,res}));h?.ready?h.ready(start):start(h?.data);
+}
+</script></body></html>
